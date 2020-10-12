@@ -5,9 +5,14 @@ meta:
   title: CS2 CatScene Script
   application: cs2
   file-extension: cst
+  license: CC0-1.0
   encoding: shift-jis
   endian: le
-doc-ref: https://github.com/trigger-segfault/TriggersTools.CatSystem2/wiki/CST-Scene
+
+doc-ref:
+  - https://github.com/trigger-segfault/TriggersTools.CatSystem2/wiki/CST-Scene
+  - https://cs2.suki.jp/manual/scene/index.html
+
 seq:
   - id: magic
     contents: 'CatScene'
@@ -19,6 +24,7 @@ seq:
     size: compressed_size
     type: cst_script
     process: zlib
+
 types:
   cst_script:
     seq:
@@ -64,6 +70,7 @@ types:
         type: str
         terminator: 0
         pos: _parent.header_size + _parent.line_data_offset + offset + 2
+
 enums:
   line_type:
     0x0201: input
