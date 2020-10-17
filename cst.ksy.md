@@ -63,9 +63,9 @@ types:
         type: u4
     instances:
       type:
-        type: u2
+        type: u1
         enum: line_type
-        pos: _parent.header_size + _parent.line_data_offset + offset
+        pos: _parent.header_size + _parent.line_data_offset + offset + 1
       string:
         type: str
         terminator: 0
@@ -73,9 +73,11 @@ types:
 
 enums:
   line_type:
-    0x0201: input
-    0x0301: page
-    0x2001: message
-    0x2101: name
-    0x3001: command
+    0x02: input
+    0x03: page
+    0x20: message
+    0x21: name
+    0x30: command
+    0xF0: scriptName
+    0xF1: lineNo
 ```
