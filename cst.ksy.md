@@ -78,6 +78,6 @@ enums:
     0x20: message
     0x21: name
     0x30: command
-    0xF0: scriptName
-    0xF1: lineNo
+    0xF0: script_name
+    0xF1: line_no
 ```
