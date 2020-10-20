@@ -20,10 +20,19 @@ seq:
     type: u4
   - id: uncompressed_size
     type: u4
-  - id: script
+  - id: compressed_script
     size: compressed_size
     type: cst_script
     process: zlib
+    if: compressed_size != 0
+  - id: uncompressed_script
+    size: uncompressed_size
+    type: cst_script
+    if: compressed_size == 0
+
+instances:
+  script:
+    value: 'compressed_size != 0 ? compressed_script : uncompressed_script'
 
 types:
   cst_script:
